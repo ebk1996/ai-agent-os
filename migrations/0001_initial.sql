@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS agents (
 );
 CREATE TABLE IF NOT EXISTS tasks (
   id TEXT PRIMARY KEY,
-  agent_id TEXT NOT NULL,
+  agent_id TEXT,
   agent_name TEXT NOT NULL,
   prompt TEXT NOT NULL,
   status TEXT NOT NULL CHECK (status IN ('awaiting_approval','approved','running','completed','failed')),
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   completed_at TEXT,
   result TEXT,
   error TEXT,
-  FOREIGN KEY (agent_id) REFERENCES agents(id)
+  FOREIGN KEY (agent_id) REFERENCES agents(id) ON DELETE SET NULL
 );
 CREATE INDEX IF NOT EXISTS idx_tasks_created_at ON tasks(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
