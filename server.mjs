@@ -56,7 +56,7 @@ async function runModel(task, agent) {
   const base = process.env.MODEL_BASE_URL;
   const model = agent.model || process.env.MODEL_NAME;
   if (!base || !model) throw Object.assign(new Error("Connect a model by setting MODEL_BASE_URL and MODEL_NAME on the service."), { status:503 });
-  const url = new URL("/chat/completions", base.endsWith("/") ? base : base + "/");
+  const url = new URL("chat/completions", base.endsWith("/") ? base : base + "/");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 60000);
   try {
