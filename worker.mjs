@@ -71,7 +71,8 @@ async function handleApi(request,env){
    }
    if(task.status!=="approved")return json(409,{error:"Explicit approval is required before execution"});
    const agent=await db.prepare("SELECT * FROM agents WHERE id=? AND status='ready'").bind(task.agent_id).first();if(!agent)return json(409,{error:"Agent is unavailable or paused"});
-   await db.prepare("UPDATE tasks SET status='running' WHERE id=?").bind(task.id).run();
+   const claim=await db.prepare("UPDATE tasks SET status='running' WHERE id=? AND status='approved'").bind(task.id).run();
+   if(Number(claim.meta?.changes||0)!==1)return json(409,{error:"Task is no longer approved or is already running"});
    let result=null,error=null,status="completed";
    try{result=await runModel({prompt:task.prompt},agent,env);}catch(e){status="failed";error=clean(e.message,500);}
    const completedAt=now();
