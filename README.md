@@ -12,7 +12,7 @@ A standalone browser-based AI agent operations control plane. Production source:
 
 ## Production hosting — Cloudflare Workers
 
-The production target is Cloudflare Workers with a D1 database and the custom hostname `https://ai-agent-os.novacode.win/`. The workflow provisions/reuses the D1 database, applies SQL migrations, installs server-side secrets, and deploys the Worker. Railway is not part of this deployment path.
+The production target is Cloudflare Workers with a D1 database and the custom hostname `https://ai-agent-os.novacode.win/`. Deployment is orchestrated by the NOVA Fleet repository's guarded `deploy-cloudflare-workers.yml` workflow, which uses the Fleet repository's Cloudflare credentials, provisions/reuses D1, applies SQL migrations, installs server-side secrets and deploys the Worker. Railway is not part of this deployment path.
 
 Configure these GitHub Actions production environment secrets before the first deployment:
 - `CLOUDFLARE_API_TOKEN` — scoped to Workers Scripts edit, D1 edit, and required zone/custom-domain access.
