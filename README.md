@@ -17,7 +17,7 @@ The production target is Cloudflare Workers with a D1 database and the custom ho
 Configure these GitHub Actions secrets in the **`ebk1996/nova-fleet` repository** before the first deployment (the Fleet deployment workflow is the orchestrator):
 - `CLOUDFLARE_API_TOKEN` — scoped to Workers Scripts edit, D1 edit, and required zone/custom-domain access.
 - `CLOUDFLARE_ACCOUNT_ID` — the NOVA Cloudflare account identifier.
-- `AI_AGENT_OS_ADMIN_TOKEN` — a long random admin bearer token; never commit it or paste it into chat.
+- `AI_AGENT_OS_ADMIN_TOKEN` — a random admin bearer token of at least 32 characters; never commit it or paste it into chat.
 - `NOVA_GEMINI_API_KEY` — optional newly rotated Gemini API key for the OpenAI-compatible Gemini endpoint.
 - `AI_AGENT_OS_MODEL_BASE_URL` — optional `https://generativelanguage.googleapis.com/v1beta/openai/`.
 - `AI_AGENT_OS_MODEL_NAME` — optional model identifier enabled for the Gemini API account.
