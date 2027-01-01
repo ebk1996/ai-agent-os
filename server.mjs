@@ -72,7 +72,7 @@ const server = createServer(async (req,res) => {
   res.setHeader("permissions-policy","camera=(), microphone=(), geolocation=()");
   const url = new URL(req.url, "http://localhost");
   if (req.method === "GET" && url.pathname === "/health") return send(res,200,{ok:true,service:"nova-ai-agent-os",version:"0.1.0"});
-  if (req.method === "GET" && url.pathname === "/api/state") return send(res,200,publicState());
+  if (req.method === "GET" && url.pathname === "/api/state") { if (!authorized(req)) return send(res, process.env.ADMIN_TOKEN ? 401 : 503, {error:process.env.ADMIN_TOKEN ? "Admin token required" : "Admin access is not configured. Set ADMIN_TOKEN on the service."}); return send(res,200,publicState()); }
   if (url.pathname.startsWith("/api/")) {
     if (!authorized(req)) return send(res, process.env.ADMIN_TOKEN ? 401 : 503, {error:process.env.ADMIN_TOKEN ? "Admin token required" : "Admin access is not configured. Set ADMIN_TOKEN on the service."});
     try {
