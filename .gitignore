@@ -141,3 +141,10 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Cloudflare local configuration and generated deployment file
+wrangler.toml
+.dev.vars
+.wrangler/
+node_modules/
+data/
