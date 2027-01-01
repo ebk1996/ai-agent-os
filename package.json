@@ -1,0 +1,19 @@
+{
+  "name": "nova-ai-agent-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "dev": "wrangler dev --config wrangler.toml",
+    "deploy": "wrangler deploy --config wrangler.toml"
+  },
+  "description": "NOVA AI Agent OS — standalone agent operations control plane",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

@@ -1,0 +1,19 @@
+name = "nova-ai-agent-os"
+main = "worker.mjs"
+compatibility_date = "2026-12-31"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/health", "/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nova-ai-agent-os"
+database_id = "__D1_DATABASE_ID__"
+migrations_dir = "migrations"
+
+[[routes]]
+pattern = "ai-agent-os.novacode.win"
+custom_domain = true
