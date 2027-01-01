@@ -48,5 +48,9 @@ npm start
 - [NOVA Fleet product entry](https://fleet.novacode.win/ai-agent-os/)
 - [NOVA Systems directory](https://fleet.novacode.win/systems/)
 
+## Credential incident and release gate
+
+A full-history Gitleaks scan currently reports three historical matches from an old `.env` commit: one Gemini API key, one Stripe webhook secret, and one Stripe secret key. Removing `.env` from the latest checkout does not remove credentials from Git history. These values must be revoked/rotated at their providers, then the repository history must be cleaned before the historical scan can pass. Do not suppress the findings or treat a deleted file as proof of revocation. Google key management: https://aistudio.google.com/apikey. Stripe API keys: https://dashboard.stripe.com/apikeys. Stripe webhook signing secrets must be rotated from the webhook endpoint settings.
+
 ## Security
 All mutating routes require `Authorization: Bearer <ADMIN_TOKEN>`. Task execution rejects tasks until a separate approval call succeeds. Model credentials are server-side environment variables. Do not commit secrets or use an untrusted model endpoint.
