@@ -8,7 +8,12 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "dev": "wrangler dev --config wrangler.toml",
+    "deploy": "wrangler deploy --config wrangler.toml"
   },
-  "description": "NOVA AI Agent OS — standalone agent operations control plane"
+  "description": "NOVA AI Agent OS — standalone agent operations control plane",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
 }
