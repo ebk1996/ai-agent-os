@@ -2,6 +2,14 @@
 
 A standalone browser-based AI agent operations control plane. Production source: [`main`](https://github.com/ebk1996/ai-agent-os/tree/main). This application is separate from the NOVA Fleet 16-app suite and is linked from the NOVA master ecosystem register.
 
+## One-click hosting — Render + Gemini
+
+A production-ready Render Blueprint is included at [render.yaml](./render.yaml). It configures the Node 22 web service, persistent state disk, health checks, the custom hostname `ai-agent-os.novacode.win`, and Gemini's OpenAI-compatible API endpoint. Render generates the admin token; the Gemini API key is requested as a secret and is never committed to Git.
+
+**Deploy:** [Create the NOVA AI Agent OS service on Render](https://render.com/deploy?repo=https://github.com/ebk1996/ai-agent-os). Sign in to Render, choose the Blueprint, and provide a newly rotated Gemini API key when prompted for `MODEL_API_KEY`. Do not reuse the historical key flagged below. Keep the generated `ADMIN_TOKEN` in Render's private environment settings and configure the app's Admin access control with that same value. Render will provision the service and request/verify the custom domain; Cloudflare DNS must point the hostname to the Render service's assigned `onrender.com` hostname (use the exact CNAME target shown by Render). The final URL is `https://ai-agent-os.novacode.win/` once Render reports the custom domain as verified and the health check passes.
+
+Render Blueprint deployments require an authenticated Render account and a one-time confirmation of the secret value. After the Blueprint is created, Git-based deploys are configured to wait for checks to pass. Persistent storage uses a paid Render Starter service because Render's free web services do not support persistent disks.
+
 ## Current capabilities
 - Agent registry with create, pause, resume and remove.
 - Task queue with mandatory human approval before model inference.
