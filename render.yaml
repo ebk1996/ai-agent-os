@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: nova-ai-agent-os
+    runtime: node
+    plan: starter
+    region: ohio
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    domains:
+      - ai-agent-os.novacode.win
+    disk:
+      name: agent-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: MODEL_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/
+      - key: MODEL_NAME
+        value: gemini-2.5-flash
+      - key: MODEL_API_KEY
+        sync: false
